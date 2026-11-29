@@ -1,5 +1,7 @@
 # La Estantería Infinita — Librería Online Full-Stack
 
+🌐 **Demo en vivo (GitHub Pages):** https://mg646203-rgb.github.io/E-commer-Libreria-y-web-/
+
 Plataforma web de comercio electrónico y descubrimiento literario construida con **React + Vite + Tailwind CSS + Framer Motion** y **Node.js + Express + SQLite (`node:sqlite`)**.
 
 ## Características Principales
