@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Route, Routes } from 'react-router-dom';
+import { IS_DEMO_MODE } from './lib/api';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
@@ -88,8 +89,9 @@ function AppShell() {
 }
 
 export default function App() {
+  const Router = IS_DEMO_MODE ? HashRouter : BrowserRouter;
   return (
-    <BrowserRouter>
+    <Router>
       <ThemeProvider>
         <AuthProvider>
           <CartProvider>
@@ -97,6 +99,6 @@ export default function App() {
           </CartProvider>
         </AuthProvider>
       </ThemeProvider>
-    </BrowserRouter>
+    </Router>
   );
 }

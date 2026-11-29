@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, BookOpen, Download, Package, Shield, Truck } from 'lucide-react';
-import { apiRequest, formatCLP, getStoredToken } from '../lib/api';
+import { apiRequest, downloadEbookFile, formatCLP } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
 import { Order } from '../types';
 import { BookCover } from '../components/BookCover';
@@ -25,18 +25,7 @@ export function ProfilePage({ onOpenAuth }: { onOpenAuth: () => void }) {
   }, [user]);
 
   const handleDownloadEbook = async (orderNumber: string, itemId: number, title: string) => {
-    const token = getStoredToken();
-    const res = await fetch(`/api/orders/${orderNumber}/ebook/${itemId}`, {
-      headers: token ? { Authorization: `Bearer ${token}` } : {}
-    });
-    if (!res.ok) return;
-    const blob = await res.blob();
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${title.toLowerCase().replace(/[^a-z0-9]+/gi, '-')}-ebook.txt`;
-    a.click();
-    URL.revokeObjectURL(url);
+    await downloadEbookFile(orderNumber, itemId, title, user);
   };
 
   if (authLoading) {

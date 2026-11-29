@@ -12,7 +12,7 @@ import {
   Truck,
   X
 } from 'lucide-react';
-import { apiRequest, formatCLP, getStoredToken } from '../lib/api';
+import { apiRequest, downloadEbookFile, formatCLP } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { Order } from '../types';
@@ -119,18 +119,7 @@ export function CheckoutModal({
   };
 
   const handleDownloadEbook = async (orderNumber: string, itemId: number, title: string) => {
-    const token = getStoredToken();
-    const res = await fetch(`/api/orders/${orderNumber}/ebook/${itemId}`, {
-      headers: token ? { Authorization: `Bearer ${token}` } : {}
-    });
-    if (!res.ok) return;
-    const blob = await res.blob();
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${title.toLowerCase().replace(/[^a-z0-9]+/gi, '-')}-ebook.txt`;
-    a.click();
-    URL.revokeObjectURL(url);
+    await downloadEbookFile(orderNumber, itemId, title, user);
   };
 
   const resetAndClose = () => {
