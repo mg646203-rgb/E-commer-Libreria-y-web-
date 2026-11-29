@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --bg-primary: #0b0908;
+  --bg-secondary: #151210;
+  --bg-elevated: #1e1916;
+  --bg-card: #181411;
+  --bg-hover: #26201b;
+  --text-primary: #f7f3eb;
+  --text-secondary: #b8ae9f;
+  --text-muted: #7d7365;
+  --border-subtle: rgba(245, 158, 11, 0.14);
+  --border-strong: rgba(245, 158, 11, 0.32);
+  --accent-primary: #f59e0b;
+  --accent-secondary: #ea580c;
+  --accent-glow: rgba(245, 158, 11, 0.16);
+  --reader-paper: #161310;
+  --reader-ink: #ebe4d5;
+  --shadow-card: 0 18px 40px -18px rgba(0, 0, 0, 0.75);
+}
+
+[data-theme="sepia"] {
+  --bg-primary: #f6efe0;
+  --bg-secondary: #ede2cb;
+  --bg-elevated: #fdf8ee;
+  --bg-card: #fbf5e8;
+  --bg-hover: #e6d8bd;
+  --text-primary: #241910;
+  --text-secondary: #5a4634;
+  --text-muted: #856f59;
+  --border-subtle: rgba(146, 64, 14, 0.16);
+  --border-strong: rgba(180, 83, 9, 0.38);
+  --accent-primary: #c2410c;
+  --accent-secondary: #b45309;
+  --accent-glow: rgba(194, 65, 12, 0.12);
+  --reader-paper: #fcf6e8;
+  --reader-ink: #291d12;
+  --shadow-card: 0 16px 36px -16px rgba(68, 42, 16, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.font-editorial {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .printable-receipt,
+  .printable-receipt * {
+    visibility: visible;
+  }
+  .printable-receipt {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff !important;
+    color: #111111 !important;
+    padding: 24px !important;
+  }
+}
